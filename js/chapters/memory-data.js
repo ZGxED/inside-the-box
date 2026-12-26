@@ -1,0 +1,72 @@
+export const TERMS = [
+  ['Memory management', 'Dividing main memory among processes and keeping track of who uses what.'],
+  ['Relocation', 'Being able to load a process at a different place in memory and still run it.'],
+  ['Protection', 'Stopping a process from using memory that belongs to another one without permission.'],
+  ['Sharing', 'Letting several processes use the same part of memory in a controlled way.'],
+  ['Logical address', 'An address that does not depend on where the program is in memory. It must be translated.'],
+  ['Relative address', 'A logical address given as a distance from a known point, usually the start of the program.'],
+  ['Physical address', 'The real place in main memory. Also called the absolute address.'],
+  ['Base register', 'Holds the address where the process starts in memory. It is added to every relative address.'],
+  ['Bounds register', 'Holds the end of the process. An address beyond it causes an error.'],
+  ['Fixed partitioning', 'Memory is divided into partitions when the system starts, and they do not change.'],
+  ['Dynamic partitioning', 'Each process gets a partition of exactly the size it needs.'],
+  ['Internal fragmentation', 'Wasted space inside an allocated block, because the block is larger than its contents.'],
+  ['External fragmentation', 'Free memory outside the allocated blocks, split into pieces too small to use.'],
+  ['Compaction', 'Moving processes together so that all free memory becomes one block.'],
+  ['Coalescing', 'Joining neighbouring free blocks into a larger one.'],
+  ['First-fit', 'Take the first free block from the start of memory that is large enough.'],
+  ['Next-fit', 'Take the first large enough block after the place of the last allocation.'],
+  ['Best-fit', 'Take the smallest free block that is large enough.'],
+  ['Worst-fit', 'Take the largest free block.'],
+  ['Buddy system', 'Blocks have sizes that are powers of two. They are split in half to allocate, and joined again when both halves are free.'],
+  ['Overlay', 'A technique in which the programmer loads parts of a program into the same memory area in turn.'],
+  ['Page', 'A piece of a process, of fixed size.'],
+  ['Frame', 'A piece of main memory of the same size as a page.'],
+  ['Page table', 'Shows for each page of a process which frame it is in.'],
+  ['Segment', 'A piece of a process with a meaning, such as code or stack. Its length can vary.'],
+  ['Segment table', 'Holds the base address and the length (limit) of each segment.'],
+];
+export const COMPARE = [
+  ['Internal and external fragmentation', ['', 'Internal', 'External'], [
+    ['Where is the waste?', 'Inside an allocated block', 'Between allocated blocks'],
+    ['Why?', 'The block is larger than needed', 'Blocks of different sizes come and go'],
+    ['Where does it appear?', 'Fixed partitions, buddy system, last page in paging', 'Dynamic partitions, segmentation'],
+    ['What helps?', 'Smaller or better fitting blocks', 'Compaction, joining free blocks, paging']]],
+  ['Paging and segmentation', ['', 'Paging', 'Segmentation'], [
+    ['Size of a piece', 'Fixed', 'Varies'], ['Can the programmer see it?', 'No', 'Usually yes'], ['Address', 'Page number and offset', 'Segment number and offset'], ['Table entry', 'Frame number', 'Base and limit'],
+    ['Fragmentation', 'Internal, in the last page only', 'External'], ['Sharing and protection', 'Harder, pages have no meaning', 'Natural, one module per segment']]],
+  ['All the techniques', ['Technique', 'Strength', 'Weakness'], [
+    ['Fixed partitions', 'Simple, little work for the system', 'Internal fragmentation, limited number of processes'], ['Dynamic partitions', 'No internal fragmentation', 'External fragmentation, compaction costs time'], ['Buddy system', 'Splitting and joining are fast', 'Rounding up wastes space'], ['Paging', 'No external fragmentation', 'A little internal fragmentation, needs a page table'], ['Segmentation', 'Follows the structure of the program', 'External fragmentation']]],
+];
+export const WRITTEN = [
+  ['What five requirements should memory management meet?', 'Relocation: a process can be loaded at a different address and still run. Protection: processes cannot use each other’s memory without permission. Sharing: controlled access to common areas is possible. Logical organization: programs made of modules can be handled as modules. Physical organization: moving data between main memory and disk is done by the system, not by the programmer.', ['All five names', 'One sentence on each']],
+  ['Explain the difference between internal and external fragmentation, with an example.', 'Internal fragmentation is unused space inside an allocated block. Example: a 5M process in an 8M fixed partition wastes 3M. External fragmentation is free space between blocks that is split into small pieces. Example: three gaps of 4M are free, but a process of 8M cannot be loaded. The first appears with fixed-size blocks, the second with blocks of varying size.', ['Inside or between blocks', 'An example of each', 'Which technique causes which']],
+  ['What is compaction? Why is it not done all the time?', 'Compaction moves all processes together so that the free memory forms one large block. It solves external fragmentation. But copying takes a lot of CPU time, and processes must be paused while they are moved. It also requires dynamic relocation: a program must be able to continue at a new address, for example with a base register.', ['Joins all gaps', 'Costs CPU time', 'Needs relocation']],
+  ['Compare first-fit, next-fit and best-fit.', 'First-fit takes the first gap from the start that is large enough. It is simple and usually the fastest and best. Next-fit starts after the last allocation. It tends to break up the large block at the end, so compaction is needed more often. Best-fit takes the smallest gap that is large enough. It has to search the whole list and leaves pieces too small to use, so it usually performs worst.', ['The rule of each', 'A result of each', 'First-fit is usually best']],
+  ['How does the buddy system allocate and release memory?', 'Block sizes are powers of two. A request is rounded up to the next power of two. If only larger blocks are free, one is split into two equal buddies, again and again, until the size is right. When a block is released, the system checks its buddy. If the buddy is free and has the same size, they are joined, and the check is repeated for the larger block.', ['Round up to a power of two', 'Split in halves', 'Join with the free buddy, repeatedly']],
+  ['How is a logical address translated in paging, and how in segmentation?', 'In paging the address is split into a page number and an offset. The page table gives the frame number. The physical address is frame × page size + offset, so in binary the offset stays the same. In segmentation the address has a segment number and an offset. The segment table gives the base and the limit. If the offset is smaller than the limit, the physical address is base + offset. Otherwise there is an error.', ['Split the address', 'What each table contains', 'Limit check only in segmentation', 'How the result is formed']],
+];
+export const TRAPS = [
+  ['Mixing up the two kinds of fragmentation', 'Internal is inside a block someone owns. External is between the blocks.'],
+  ['Saying paging has no fragmentation at all', 'It has no external fragmentation. The last page can still be partly empty.'],
+  ['Adding the page number to the offset', 'Multiply the frame number by the page size first, then add the offset.'],
+  ['Allowing an offset equal to the limit', 'Valid offsets go from 0 to limit − 1. Offset = limit is an error.'],
+  ['Starting next-fit at the beginning', 'It starts after the last allocation, and continues from the beginning only when it reaches the end.'],
+  ['Joining any two free blocks in the buddy system', 'Only buddies may join: same size, and halves of the same larger block. Two neighbours are not always buddies.'],
+  ['Forgetting to round up the number of pages', '18,000 ÷ 4,096 is 4.39, so 5 pages are needed.'],
+  ['Forgetting to join gaps when a process leaves', 'In dynamic partitioning, a new gap joins the free gaps next to it.'],
+];
+export const QUIZ = [
+  { q: 'A 5M process sits in a fixed 8M partition. What are the unused 3M called?', a: 0, o: [['Internal fragmentation', 'Yes. The waste is inside the partition.'], ['External fragmentation', 'That would be between partitions.'], ['An overlay', 'That is a way to load a program in parts.'], ['Compaction', 'That is a cure for gaps.']] },
+  { q: '18M is free in total, but a 14M process cannot be loaded. Why?', a: 1, o: [['Internal fragmentation', 'The free space is not inside blocks.'], ['The free space is split into smaller gaps', 'Yes. This is external fragmentation.'], ['The page table is full', 'There are no pages here.'], ['The process is too large for the memory', 'There is enough free in total.']] },
+  { q: 'Gaps: 6, 5, 16, 30, 8, 11, 20. A process needs 10. Which gap does best-fit take?', a: 2, o: [['16', 'That is first-fit.'], ['30', 'That is worst-fit.'], ['11', 'Yes. It is the smallest that fits.'], ['8', 'It is too small.']] },
+  { q: 'Which method usually leaves many tiny gaps?', a: 1, o: [['First-fit', 'It leaves small gaps at the front, but does better overall.'], ['Best-fit', 'Yes. The rests are as small as possible.'], ['Worst-fit', 'It leaves large rests.'], ['Paging', 'It has no such gaps.']] },
+  { q: 'In a buddy system, 70K is requested. How large is the block?', a: 2, o: [['64K', 'Too small.'], ['70K', 'Blocks must be a power of two.'], ['128K', 'Yes. It is the next power of two.'], ['140K', 'This is not a power of two.']] },
+  { q: 'What is the buddy of the 64K block at address 128K?', a: 3, o: [['64K', 'That block has a different partner.'], ['0', 'That is the buddy of a 128K block at 128K.'], ['256K', 'Too far away.'], ['192K', 'Yes. 128 XOR 64 = 192.']] },
+  { q: 'Page size 1024, logical address 2300, page 2 is in frame 9. What is the physical address?', a: 0, o: [['9468', 'Yes. 9 × 1024 + 252.'], ['2309', 'You added the frame number to the address.'], ['11516', 'You added the whole address instead of the offset.'], ['252', 'That is only the offset.']] },
+  { q: 'A segment has base 9000 and limit 700. Which offset causes an error?', a: 3, o: [['0', 'The first byte is allowed.'], ['650', 'It is below the limit.'], ['699', 'This is the last valid offset.'], ['700', 'Yes. It must be smaller than the limit.']] },
+  { q: 'What does the base register do?', a: 1, o: [['It counts the processes', 'It has nothing to do with counting.'], ['It is added to every relative address', 'Yes. So the program can be anywhere.'], ['It stores the page size', 'Page size is fixed by the hardware.'], ['It marks the end of the process', 'That is the bounds register.']] },
+  { q: 'Which technique has no external fragmentation?', a: 0, o: [['Paging', 'Yes. Any free frame can be used.'], ['Dynamic partitioning', 'It is known for external fragmentation.'], ['Segmentation', 'Segments have different sizes, so gaps appear.'], ['None', 'Paging avoids it.']] },
+  { q: 'Why does compaction need dynamic relocation?', a: 2, o: [['To make programs smaller', 'Their size stays the same.'], ['To protect the system', 'Protection is a different job.'], ['Programs must keep working at a new address', 'Yes. They are moved while they run.'], ['To avoid page faults', 'Compaction is not about pages.']] },
+  { q: 'Which one can the programmer usually see?', a: 1, o: [['Pages', 'The hardware and the system cut them.'], ['Segments', 'Yes. They follow the modules of the program.'], ['Frames', 'They belong to physical memory.'], ['Buddies', 'They are internal to the system.']] },
+];
